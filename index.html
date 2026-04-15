@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulação de DOM</title>
+    <style>
+        /* Adicionei um estilo básico para visualização */
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 50px; }
+        .container-botoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        button { padding: 10px; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
+        button:hover { background-color: #eee; }
+        #titulo-principal { transition: all 0.3s; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo-principal">Bora tropa!!!</h1>
+
+    <div class="container-botoes">
+        <button id="btn-azul">1. Cor Azul</button>
+        <button id="btn-toggle">2. Alternar Visibilidade</button>
+        <button id="btn-fundo">3. Fundo Aleatório</button>
+        <button id="btn-fonte">4. Aumentar Fonte</button>
+        <button id="btn-reset">5. Resetar / Sorteia Cor</button>
+    </div>
+
+    <script>
+        // 1. Seleção de elementos
+        const titulo = document.getElementById('titulo-principal');
+        const btnAzul = document.getElementById('btn-azul');
+        const btnToggle = document.getElementById('btn-toggle');
+        const btnFundo = document.getElementById('btn-fundo');
+        const btnFonte = document.getElementById('btn-fonte');
+        const btnReset = document.getElementById('btn-reset');
+
+        // Lista de cores para o sorteio
+        const cores = ["red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan", "magenta", "lime", "aquamarine", "fuchsia", "melon"];
+        let visivel = true;
+
+        // --- LÓGICA FUNCIONAL ---
+
+        // 1. Mudar para Azul
+        btnAzul.addEventListener('click', () => {
+            titulo.style.color = 'blue';
+        });
+
+        // 2. Alternar Visibilidade (Liga/Desliga)
+        btnToggle.addEventListener('click', () => {
+            visivel = !visivel;
+            titulo.style.display = visivel ? "block" : "none";
+        });
+
+        // 3. Cor de Fundo Aleatória (Hexadecimal)
+        btnFundo.addEventListener('click', () => {
+            const hex = '#' + Math.floor(Math.random()*16777215).toString(16);
+            titulo.style.backgroundColor = hex;
+        });
+
+        // 4. Aumentar Fonte
+        btnFonte.addEventListener('click', () => {
+            titulo.style.fontSize = '50px';
+        });
+
+        // 5. Resetar e Sortear cor da lista
+        btnReset.addEventListener('click', () => {
+            // Limpa estilos inline
+            titulo.style.color = '';
+            titulo.style.backgroundColor = '';
+            titulo.style.fontSize = '';
+            titulo.style.display = 'block';
+            visivel = true;
+
+            // Sorteia uma cor do array
+            const corSorteada = cores[Math.floor(Math.random() * cores.length)];
+            titulo.style.color = corSorteada;
+        });
+    </script>
+</body>
+</html>
+<div class="area-cadastro">
+        <h2>Criar Conta</h2>
+        <form id="form-cadastro">
+            <div class="campo">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" placeholder="Seu nome completo" required>
+            </div>
+            <div class="campo">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+            </div>
+              <div class="campo">
+                <label for="idade">Idade:</label>
+                <input type="number" id="idade" placeholder="Sua idade" min="0" required>
+            </div>
+            <div class="campo">
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" placeholder="Mínimo 6 caracteres" required>
+            </div>
+            <div class="campo">
+                <label for="cor-favorita">Cor Favorita:</label>
+                <select id="cor-favorita" required>
+                    <option value="" disabled selected>Selecione uma cor</option>
+                    <option value="red">Vermelho</option>
+                    <option value="blue">Azul</option>
+                    <option value="green">Verde</option>
+                    <option value="yellow">Amarelo</option>
+                    <option value="purple">Roxo</option>
+                    <option value="orange">Laranja</option>
+                    <option value="pink">Rosa</option>
+                    <option value="black">Preto</option>
+    </select>
+</div>
+            <button type="submit" id="btn-cadastrar">Cadastrar</button>
+        </form>
+        <p id="mensagem-feedback"></p>
+    </div>

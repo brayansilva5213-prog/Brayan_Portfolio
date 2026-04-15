@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esquina do Sabor</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        /* Estilos Gerais */
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; }
+        header { text-align: center; margin-bottom: 30px; }
+        
+        /* Menu de Navegação */
+        nav ul { background: #04cd4a; padding: 10px; display: flex; justify-content: center; gap: 20px; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+        
+        /* Imagens e Lista */
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 30px; border-bottom: 1px solid #ddd; padding-bottom: 15px; }
+        
+        img { 
+            width: 150px; 
+            height: 150px; 
+            object-fit: cover; 
+            display: block; 
+            border-radius: 8px; 
+            margin-top: 10px; 
+        }
+
+        .preço { font-weight: bold; color: green; }
+
+        /* Formulário */
+        .form-contato {
+            display: flex;
+            flex-direction: column;
+            max-width: 400px; 
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        footer { text-align: center; margin-top: 50px; padding: 20px; background: #f4f4f4; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Esquina do Sabor</h1>
+        <p>Sabor de verdade, feito com carinho</p>
+    </header>
+
+    <nav>                       
+        <ul>                      
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>                     
+    </nav>
+
+    <main id="menu">
+        <section>
+            <h2>Comidas</h2>
+            <ul>
+                <li>
+                    <span>Filé à Parmegiana</span> - <span class="preço">R$28,00</span>
+                    <img src="c:\Users\Jovem Tech\Downloads\filé a parmegiana.jpg" alt="Filé à parmegiana"> 
+                </li>
+                <li>
+                    <span>Bife Acebolado</span> - <span class="preço">R$26,00</span>
+                    <img src="c:\Users\Jovem Tech\Downloads\bife acebolado.jpg" alt="Bife acebolado">
+                </li>
+                <li>
+                    <span>Strogonoff de Frango</span> - <span class="preço">R$22,00</span>
+                    <img src="c:\Users\Jovem Tech\Downloads\strogonoff.jpg" alt="Strogonoff">
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Bebidas</h2>
+            <ul>
+                <li>
+                    <span>Suco Natural</span> - <span class="preço">R$5,00</span>
+                    <img src="c:\Users\Jovem Tech\Downloads\suco natural.avif" alt="Suco">           
+                </li>
+                <li>
+                    <span>Refrigerantes</span> - <span class="preço">R$7,00</span>
+                    <img src="c:\Users\Jovem Tech\Downloads\Refrigerantes.webp" alt="Refrigerante">
+                </li> 
+            </ul> 
+        </section>
+
+        <section id="sobre">
+            <h2>Sobre nós</h2>
+            <p>Esquina do Sabor: Onde o tempero caseiro encontra o acolhimento. Nossa missão é servir pratos feitos com ingredientes frescos e aquele carinho de vó que você já conhece.</p>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+            <form action="https://formsubmit.co" method="POST" class="form-contato">
+                <label for="email">E-mail:</label>
+                <input type="email" name="email" id="email" required>
+
+                <label for="tel">Telefone:</label>
+                <input type="tel" name="telefone" id="tel" required>
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea name="mensagem" id="mensagem" rows="4" required></textarea>
+
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Esquina do Sabor. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
+
